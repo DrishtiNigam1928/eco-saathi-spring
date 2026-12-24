@@ -109,16 +109,4 @@ mvn clean test
 | GET | `/api/admin/analytics/overview` | Admin analytics |
 | GET | `/api/health` | Health check |
 
-## Security Notes
 
-- Secrets live only in environment variables or `backend/.env`, which is git-ignored.
-- Uploads are limited by type, and the server picks the file extension.
-- Authorization is enforced on the server, including department scoping and ownership checks.
-- CORS is limited to the configured frontend origin.
-
-## Known Limitations
-
-- Citizen login uses a client-side OTP placeholder. Production use needs a server-side SMS OTP.
-- The token is stored in `localStorage`. An httpOnly cookie would be safer.
-- Uploaded images are served by public URL.
-- Duplicate clustering is O(n²), which is fine for city-scale demos but would need spatial indexing at larger scale.
