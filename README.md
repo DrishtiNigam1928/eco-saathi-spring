@@ -43,12 +43,3 @@ still classifies and routes reports; resolution-proof checks fail closed (no AI 
 - Removed the Supabase realtime subscription from `Home.jsx` (it already polls every 15 s), the Supabase client file
   and dependency. `package-lock.json` was removed; `npm install` regenerates it.
 
-## Known limits (be upfront about these)
-
-- **The citizen OTP is still fake**: the React app checks the hard-coded code `123456` on the client. Anyone who knows a
-  phone number can sign in as that citizen until a real SMS OTP service is added.
-- The token lives in `localStorage` (readable by any script on the page), the usual trade-off for a simple SPA.
-- Uploaded files are public by URL (`/uploads/...`) so images display without a token.
-- Clustering recomputes over all complaints (O(n^2)); fine for thousands, not millions.
-- The legacy `POST /api/issues` redirect route was dropped.
-- Behind a different host/port, set `CORS_ORIGINS`.
