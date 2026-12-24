@@ -1,0 +1,161 @@
+@import "tailwindcss";
+
+:root{
+  --primary-blue: #16a34a; /* updated to green (Tailwind green-600) per request */
+  --text: #1a1a1a;
+  --soft-text: #555555;
+  --border: #d1d5db;
+  --background: #f8f9fb;
+  --white: #ffffff;
+  --success: #28a745;
+  --danger: #dc3545;
+}
+
+html,body,#root{
+  height:100%;
+  overflow-x: hidden;
+}
+
+body{
+  margin:0;
+  background: var(--background);
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Remove all border-radius used via utility classes */
+.rounded, .rounded-sm, .rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, .rounded-full {
+  border-radius: 0 !important;
+}
+
+/* Remove all shadow utilities */
+.shadow, .shadow-sm, .shadow-md, .shadow-lg, .shadow-xl {
+  box-shadow: none !important;
+}
+
+/* Keep text/background utilities distinct so blue badges and KPI numbers stay legible */
+.text-blue-600, .text-blue-700, .text-blue-500 {
+  color: #2563eb;
+}
+.bg-blue-600, .bg-blue-700 {
+  background-color: #2563eb;
+}
+.bg-blue-50 {
+  background-color: #eff6ff;
+}
+
+/* Map gray backgrounds to the uniform background */
+.bg-gray-50, .bg-gray-100, .bg-gray-200 {
+  background-color: var(--background) !important;
+}
+
+/* Text colors */
+.text-gray-700, .text-gray-600, .text-gray-500, .text-secondary {
+  color: var(--soft-text) !important;
+}
+
+/* Borders */
+.border-gray-200, .border-gray-300, .border-t, .border {
+  border-color: var(--border) !important;
+}
+
+/* Utilities for consistent spacing and card look */
+@layer components {
+  .sa-card{
+    background: var(--white);
+    border: 1px solid var(--border);
+    padding: 1rem;
+  }
+
+  .sa-btn{
+    background: var(--primary-blue);
+    color: white;
+    padding: 0.625rem 1rem;
+    border: 1px solid var(--primary-blue);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+  }
+
+  .sa-btn.secondary{
+    background: white;
+    color: var(--primary-blue);
+    border: 1px solid var(--primary-blue);
+  }
+
+  .sa-input{
+    width:100%;
+    padding:0.75rem;
+    border:1px solid var(--border);
+    outline:none;
+    background:white;
+  }
+
+  .container-padding{
+    padding-left:1rem;
+    padding-right:1rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-padding{
+      padding-left:2rem;
+      padding-right:2rem;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .sa-input, input, select, textarea {
+      font-size: 16px;
+    }
+  }
+
+  /* Standardize table look */
+  .sa-table th, .sa-table td{
+    padding:0.75rem 0.5rem;
+    border-bottom:1px solid var(--border);
+    color:var(--text);
+  }
+
+  /* Progress bar without rounded corners */
+  .sa-progress-outer{
+    width:10rem;
+    height:0.6rem;
+    background:#e9ecef;
+    overflow:hidden;
+  }
+  .sa-progress-inner{
+    height:100%;
+  }
+
+  /* Fix link/active look in sidebar */
+  .sa-nav-item{
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    padding:0.5rem 0.75rem;
+    color:var(--soft-text);
+  }
+  .sa-nav-item.active{
+    background: rgba(22,163,74,0.06);
+    color:var(--primary-blue);
+  }
+
+  /* Navbar fixed spacing for content */
+  .main-with-navbar{
+    padding-top:4rem; /* matches navbar height */
+  }
+
+  /* Ensure images/icons are square */
+  .square-avatar{ width:40px; height:40px; object-fit:cover }
+}
+
+/* Keep Leaflet internal panes (z-index 400/1000) isolated below fixed navbars (z-40) and modals (z-50) */
+.leaflet-container {
+  z-index: 0 !important;
+  isolation: isolate;
+}
+
+/* Ensure no unexpected outline rounding from browsers */
+*{border-radius:0}

@@ -1,0 +1,8 @@
+target/
+uploads/
+.env
+node_modules/
+dist/
+*.log
+.idea/
+.vscode/
