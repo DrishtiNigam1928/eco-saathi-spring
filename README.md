@@ -8,21 +8,8 @@ This is a rebuild of the original Node/Express + Supabase backend as a **Spring 
 microservices) on **MySQL**. The React frontend and all API routes/JSON shapes are kept, with two small changes
 (see "Frontend changes").
 
-> **Status: not yet compiled or run by the author's tooling.** The pure-Java logic package (`logic/`, 20 tests) was
-> compiled and tested separately. Everything else (Spring, JPA, security, AI client, controllers) was written and
-> reviewed by reading but has **not** been built with Maven. Run `mvn clean test` first and fix any errors it reports.
 
-## Run it
 
-1. Start MySQL (`docker compose up -d`) or point `DB_HOST/DB_USER/DB_PASSWORD` at your own server.
-2. Backend (Java 17+, Maven): `cd backend && mvn clean test && mvn spring-boot:run` (port 8281).
-   Optional settings go in `backend/.env` (see `.env.example`).
-3. Frontend: `cd frontend && npm install && npm run dev` (port 4173; Vite proxies `/api`, `/report`, `/uploadVoice`,
-   `/uploads` to port 8281).
-
-Demo logins (only when `DEMO_DATA=true`, the default): super admin `admin@eco.com` / `123456`, department admins such
-as `dept@eco.com` / `123456`. Citizens sign in with any phone number. For anything real set `DEMO_DATA=false` and
-`ADMIN_PASSWORD` (8+ characters), and a `JWT_SECRET` (32+ characters).
 
 ## Architecture
 
